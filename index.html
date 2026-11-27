@@ -1,5 +1,4 @@
- 
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -15,12 +14,30 @@
 <body>
 
     <div id="app">
+
         <h1>{{ title }}</h1>
+
         <p>{{ message }}</p>
+
+        <h2>Available Lessons</h2>
+
+        <div v-for="lesson in lessons" :key="lesson.id">
+
+            <h3>{{ lesson.subject }}</h3>
+
+            <p>Location: {{ lesson.location }}</p>
+
+            <p>Price: £{{ lesson.price }}</p>
+
+            <p>Available spaces: {{ lesson.spaces }}</p>
+
+            <hr>
+
+        </div>
+
     </div>
 
     <script src="app.js"></script>
 
 </body>
 </html>
- 
