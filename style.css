@@ -124,3 +124,49 @@ button:disabled {
     background-color: #9ca3af;
     cursor: not-allowed;
 }
+/* Shopping cart styling */
+
+.cart-count {
+    background-color: #1e3a8a;
+    color: white;
+    width: auto;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+.shopping-cart {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.cart-item {
+    background-color: #f4f6f9;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.cart-item button {
+    background-color: #dc2626;
+    width: auto;
+}
+
+.cart-item button:hover {
+    background-color: #b91c1c;
+}
+.spaces.sold-out {
+    color: #dc2626;
+}
+
+button:disabled {
+    background-color: #9ca3af;
+    color: white;
+    cursor: not-allowed;
+}
+
+button:disabled:hover {
+    background-color: #9ca3af;
+}

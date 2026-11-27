@@ -5,6 +5,7 @@
             message: "Welcome to our lesson booking system!",
 
             cart: [],
+            showCart: false,
             sortBy: "subject",
             sortOrder: "asc",
 
@@ -93,6 +94,15 @@
         };
     },
     computed: {
+        cartTotal() {
+    return this.cart.reduce((total, lessonId) => {
+        const lesson = this.lessons.find(
+            l => l.id === lessonId
+        );
+
+        return total + (lesson ? lesson.price : 0);
+    }, 0);
+},
     sortedLessons() {
         return [...this.lessons].sort((a, b) => {
 
@@ -115,13 +125,27 @@
 },
 
     methods: {
-        addToCart(lesson) {
-            if (lesson.spaces > 0) {
-                this.cart.push(lesson.id);
-                lesson.spaces--;
-            }
+    addToCart(lesson) {
+        if (lesson.spaces > 0) {
+            this.cart.push(lesson.id);
+            lesson.spaces--;
         }
+    },
+
+    removeFromCart(index) {
+        const lessonId = this.cart[index];
+
+        const lesson = this.lessons.find(
+            l => l.id === lessonId
+        );
+
+        if (lesson) {
+            lesson.spaces++;
+        }
+
+        this.cart.splice(index, 1);
     }
+}
 });
 
 app.mount("#app");
