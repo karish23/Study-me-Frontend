@@ -1,13 +1,21 @@
-  <!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>AfterSchool Academy</title>
 
     <link rel="stylesheet" href="style.css">
 
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Vue.js -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 
@@ -19,19 +27,104 @@
 
         <p>{{ message }}</p>
 
-        <h2>Available Lessons</h2>
+<div class="sort-container">
 
-        <div v-for="lesson in lessons" :key="lesson.id">
+    <h3>Sort Lessons</h3>
 
-            <h3>{{ lesson.subject }}</h3>
+    <div class="sort-options">
 
-            <p>Location: {{ lesson.location }}</p>
+        <strong>Sort by:</strong>
 
-            <p>Price: £{{ lesson.price }}</p>
+        <label>
+            <input type="radio" name="sortBy"
+                   value="subject" v-model="sortBy">
+            Subject
+        </label>
 
-            <p>Available spaces: {{ lesson.spaces }}</p>
+        <label>
+            <input type="radio" name="sortBy"
+                   value="location" v-model="sortBy">
+            Location
+        </label>
 
-            <hr>
+        <label>
+            <input type="radio" name="sortBy"
+                   value="price" v-model="sortBy">
+            Price
+        </label>
+
+        <label>
+            <input type="radio" name="sortBy"
+                   value="spaces" v-model="sortBy">
+            Availability
+        </label>
+
+    </div>
+
+    <div class="sort-options">
+
+        <strong>Sort order:</strong>
+
+        <label>
+            <input type="radio" name="sortOrder"
+                   value="asc" v-model="sortOrder">
+            Ascending
+        </label>
+
+        <label>
+            <input type="radio" name="sortOrder"
+                   value="desc" v-model="sortOrder">
+            Descending
+        </label>
+
+    </div>
+
+</div>
+        <div class="lesson-header">
+
+            <h2>Available Lessons</h2>
+
+            <div class="cart-count">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart ({{ cart.length }})
+            </div>
+
+        </div>
+
+        <div class="lesson-container">
+
+            <div class="lesson-card"
+                 v-for="lesson in sortedLessons"
+                 :key="lesson.id">
+
+                <div class="lesson-icon">
+                    <i :class="['fa-solid', lesson.icon]"></i>
+                </div>
+
+                <h3>{{ lesson.subject }}</h3>
+
+                <p class="location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ lesson.location }}
+                </p>
+
+                <p class="price">
+                    £{{ lesson.price.toFixed(2) }}
+                </p>
+
+                <p class="spaces">
+                    {{ lesson.spaces }} spaces available
+                </p>
+
+                <button
+                    @click="addToCart(lesson)"
+                    :disabled="lesson.spaces === 0">
+
+                    Add to Cart
+
+                </button>
+
+            </div>
 
         </div>
 
@@ -40,4 +133,5 @@
     <script src="app.js"></script>
 
 </body>
+
 </html>
