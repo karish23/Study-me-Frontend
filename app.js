@@ -5,6 +5,8 @@
             message: "Welcome to our lesson booking system!",
 
             cart: [],
+            customerName: "",
+            customerPhone: "",
             showCart: false,
             sortBy: "subject",
             sortOrder: "asc",
