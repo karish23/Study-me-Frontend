@@ -1,3 +1,8 @@
+    /* General website styling */
+
+* {
+    box-sizing: border-box;
+}
 
 body {
     font-family: Arial, sans-serif;
@@ -6,6 +11,116 @@ body {
     padding: 20px;
 }
 
+#app {
+    max-width: 1200px;
+    margin: auto;
+}
+
 h1 {
     color: #1e3a8a;
+}
+
+h2 {
+    color: #1f2937;
+}
+
+/* Lesson heading and cart */
+
+.lesson-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-count {
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+/* Lesson grid */
+
+.lesson-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+/* Individual lesson card */
+
+.lesson-card {
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Subject icon */
+
+.lesson-icon {
+    background-color: #e8edff;
+    color: #2563eb;
+    font-size: 42px;
+    height: 120px;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Subject name */
+
+.lesson-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+/* Lesson location */
+
+.location {
+    color: #64748b;
+}
+
+.location i {
+    margin-right: 5px;
+}
+
+/* Lesson price */
+
+.price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #111827;
+}
+
+/* Available spaces */
+
+.spaces {
+    color: #15803d;
+}
+
+/* Add to Cart button */
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
 }
