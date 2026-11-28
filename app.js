@@ -96,6 +96,21 @@
         };
     },
     computed: {
+        validName() {
+    return /^[A-Za-z]+( [A-Za-z]+)*$/.test(
+        this.customerName.trim()
+    );
+},
+
+validPhone() {
+     return /^[0-9]{11}$/.test(this.customerPhone);
+},
+
+canCheckout() {
+    return this.validName &&
+           this.validPhone &&
+           this.cart.length > 0;
+},
         cartTotal() {
     return this.cart.reduce((total, lessonId) => {
         const lesson = this.lessons.find(
@@ -127,6 +142,16 @@
 },
 
     methods: {
+        checkout() {
+    if (this.canCheckout) {
+        alert("Order submitted successfully! (Demo)");
+
+        this.cart = [];
+        this.customerName = "";
+        this.customerPhone = "";
+        this.showCart = false;
+    }
+},
     addToCart(lesson) {
         if (lesson.spaces > 0) {
             this.cart.push(lesson.id);
