@@ -1,4 +1,6 @@
-    /* General website styling */
+    /* ========================================
+   GENERAL WEBSITE STYLING
+   ======================================== */
 
 * {
     box-sizing: border-box;
@@ -24,7 +26,111 @@ h2 {
     color: #1f2937;
 }
 
-/* Lesson heading and cart */
+
+/* ========================================
+   CHALLENGE 1 - SEARCH FUNCTIONALITY
+   ======================================== */
+
+.search-container {
+    margin: 20px 0;
+}
+
+.search-container h3 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: white;
+}
+
+.search-container input:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+}
+
+.search-container input:disabled {
+    background-color: #e5e7eb;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   CHALLENGE 2 - TEACHERS FUNCTIONALITY
+   ======================================== */
+
+.teacher-container {
+    margin: 20px 0;
+}
+
+.teacher-container h3 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.teacher-container select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.teacher-container select:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+}
+
+.teacher-container select:disabled {
+    background-color: #e5e7eb;
+    cursor: not-allowed;
+}
+
+.fa-chalkboard-user {
+    color: #2563eb;
+    margin-right: 5px;
+}
+
+
+/* ========================================
+   SORTING FUNCTIONALITY
+   ======================================== */
+
+.sort-container {
+    margin: 20px 0;
+}
+
+.sort-container h3 {
+    color: #1f2937;
+}
+
+.sort-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.sort-options label {
+    cursor: pointer;
+}
+
+.sort-options input {
+    accent-color: #2563eb;
+}
+
+
+/* ========================================
+   LESSON HEADING AND CART BUTTON
+   ======================================== */
 
 .lesson-header {
     display: flex;
@@ -33,11 +139,18 @@ h2 {
 }
 
 .cart-count {
-    color: #1e3a8a;
+    background-color: #1e3a8a;
+    color: white;
     font-weight: bold;
+    width: auto;
+    padding: 12px 20px;
+    border-radius: 8px;
 }
 
-/* Lesson grid */
+
+/* ========================================
+   LESSON GRID
+   ======================================== */
 
 .lesson-container {
     display: grid;
@@ -46,7 +159,10 @@ h2 {
     gap: 20px;
 }
 
-/* Individual lesson card */
+
+/* ========================================
+   INDIVIDUAL LESSON CARDS
+   ======================================== */
 
 .lesson-card {
     background-color: white;
@@ -54,9 +170,25 @@ h2 {
     border-radius: 12px;
     padding: 16px;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+
+    display: flex;
+    flex-direction: column;
 }
 
-/* Subject icon */
+.lesson-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.lesson-card button {
+    margin-top: auto;
+}
+
+
+/* ========================================
+   SUBJECT ICONS
+   ======================================== */
 
 .lesson-icon {
     background-color: #e8edff;
@@ -70,15 +202,10 @@ h2 {
     align-items: center;
 }
 
-/* Subject name */
 
-.lesson-card h3 {
-    font-size: 20px;
-    margin-bottom: 12px;
-    color: #111827;
-}
-
-/* Lesson location */
+/* ========================================
+   LESSON LOCATION
+   ======================================== */
 
 .location {
     color: #64748b;
@@ -88,7 +215,10 @@ h2 {
     margin-right: 5px;
 }
 
-/* Lesson price */
+
+/* ========================================
+   LESSON PRICE
+   ======================================== */
 
 .price {
     font-size: 22px;
@@ -96,13 +226,23 @@ h2 {
     color: #111827;
 }
 
-/* Available spaces */
+
+/* ========================================
+   AVAILABLE SPACES
+   ======================================== */
 
 .spaces {
     color: #15803d;
 }
 
-/* Add to Cart button */
+.spaces.sold-out {
+    color: #dc2626;
+}
+
+
+/* ========================================
+   BUTTON STYLING
+   ======================================== */
 
 button {
     background-color: #2563eb;
@@ -120,19 +260,17 @@ button:hover {
     background-color: #1d4ed8;
 }
 
-button:disabled {
+button:disabled,
+button:disabled:hover {
     background-color: #9ca3af;
+    color: white;
     cursor: not-allowed;
 }
-/* Shopping cart styling */
 
-.cart-count {
-    background-color: #1e3a8a;
-    color: white;
-    width: auto;
-    padding: 12px 20px;
-    border-radius: 8px;
-}
+
+/* ========================================
+   SHOPPING CART
+   ======================================== */
 
 .shopping-cart {
     background-color: white;
@@ -149,6 +287,10 @@ button:disabled {
     margin-bottom: 15px;
 }
 
+.cart-item h3 {
+    color: #111827;
+}
+
 .cart-item button {
     background-color: #dc2626;
     width: auto;
@@ -157,20 +299,17 @@ button:disabled {
 .cart-item button:hover {
     background-color: #b91c1c;
 }
-.spaces.sold-out {
-    color: #dc2626;
-}
 
-button:disabled {
+.cart-item button:disabled,
+.cart-item button:disabled:hover {
     background-color: #9ca3af;
-    color: white;
     cursor: not-allowed;
 }
 
-button:disabled:hover {
-    background-color: #9ca3af;
-}
-/* Checkout form styling */
+
+/* ========================================
+   CHECKOUT FORM
+   ======================================== */
 
 .checkout-section {
     background-color: #f4f6f9;
@@ -216,8 +355,68 @@ button:disabled:hover {
     cursor: not-allowed;
 }
 
+
+/* ========================================
+   ERROR MESSAGES
+   ======================================== */
+
 .error-message {
     color: #dc2626;
     font-size: 14px;
     margin-top: 5px;
+}
+
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+   ======================================== */
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+   ======================================== */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .lesson-container {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .lesson-card {
+        padding: 15px;
+    }
+
+    .shopping-cart {
+        padding: 15px;
+    }
+
+    .checkout-section {
+        padding: 15px;
+    }
+
+    .sort-options {
+        gap: 8px;
+    }
+
+    .cart-item button {
+        width: 100%;
+    }
 }

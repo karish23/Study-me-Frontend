@@ -27,75 +27,185 @@
 
         <p>{{ message }}</p>
 
-<div class="sort-container" v-if="!showCart">
+        <!-- Challenge 1 - Search lessons -->
+        <div class="search-container"
+             v-if="!showCart"
+             style="margin: 20px 0;">
 
-    <h3>Sort Lessons</h3>
+            <h3>Search Lessons</h3>
 
-    <div class="sort-options">
+            <input
+                type="search"
+                aria-label="Search lessons"
+                v-model="searchQuery"
+                @input="searchLessons($event.target.value)"
+                :disabled="!lessonsReady || isCheckingOut"
+                placeholder="Search subject, location, price or availability..."
+                style="width: 100%;
+                       padding: 12px;
+                       border: 1px solid #cbd5e1;
+                       border-radius: 8px;
+                       box-sizing: border-box;
+                       font-size: 16px;">
 
-        <strong>Sort by:</strong>
+            <p v-if="isSearching">
+                Searching lessons...
+            </p>
 
-        <label>
-            <input type="radio" name="sortBy"
-                   value="subject" v-model="sortBy">
-            Subject
-        </label>
+            <p class="error-message" v-if="searchError">
+                {{ searchError }}
+            </p>
 
-        <label>
-            <input type="radio" name="sortBy"
-                   value="location" v-model="sortBy">
-            Location
-        </label>
-
-        <label>
-            <input type="radio" name="sortBy"
-                   value="price" v-model="sortBy">
-            Price
-        </label>
-
-        <label>
-            <input type="radio" name="sortBy"
-                   value="spaces" v-model="sortBy">
-            Availability
-        </label>
-
-    </div>
-
-    <div class="sort-options">
-
-        <strong>Sort order:</strong>
-
-        <label>
-            <input type="radio" name="sortOrder"
-                   value="asc" v-model="sortOrder">
-            Ascending
-        </label>
-
-        <label>
-            <input type="radio" name="sortOrder"
-                   value="desc" v-model="sortOrder">
-            Descending
-        </label>
-
-    </div>
-
-</div>
-        <div class="lesson-header">
-
-            <h2>{{ showCart ? "Shopping Cart" : "Available Lessons" }}</h2>
-
-           <button class="cart-count"
-        @click="showCart = !showCart"
-        :disabled="cart.length === 0 && !showCart">
-
-    <i class="fa-solid fa-cart-shopping"></i>
-
-    {{ showCart ? "Back to Lessons" : "Cart (" + cart.length + ")" }}
-
-</button>
         </div>
 
-        <div class="lesson-container" v-if="!showCart">
+        <!-- Challenge 2 - Teacher selection -->
+        <div class="teacher-container"
+             v-if="!showCart"
+             style="margin: 20px 0;">
+
+            <h3>Filter by Teacher</h3>
+
+            <select
+                aria-label="Filter by teacher"
+                v-model="selectedTeacher"
+                @change="filterByTeacher"
+                :disabled="!teachersReady || isCheckingOut"
+                style="width: 100%;
+                       padding: 12px;
+                       border: 1px solid #cbd5e1;
+                       border-radius: 8px;
+                       background-color: white;
+                       font-size: 16px;">
+
+                <option value="">
+                    All Teachers
+                </option>
+
+                <option
+                    v-for="teacher in teachers"
+                    :key="teacher._id"
+                    :value="teacher._id">
+
+                    {{ teacher.firstName }}
+                    {{ teacher.lastName }}
+
+                </option>
+
+            </select>
+
+            <p v-if="isLoadingTeachers">
+                Loading teachers...
+            </p>
+
+            <p v-if="isFilteringTeacher">
+                Loading teacher lessons...
+            </p>
+
+            <p class="error-message" v-if="teacherError">
+                {{ teacherError }}
+            </p>
+
+        </div>
+
+        <!-- Sorting -->
+        <div class="sort-container" v-if="!showCart">
+
+            <h3>Sort Lessons</h3>
+
+            <div class="sort-options">
+
+                <strong>Sort by:</strong>
+
+                <label>
+                    <input type="radio" name="sortBy"
+                           value="subject" v-model="sortBy">
+                    Subject
+                </label>
+
+                <label>
+                    <input type="radio" name="sortBy"
+                           value="location" v-model="sortBy">
+                    Location
+                </label>
+
+                <label>
+                    <input type="radio" name="sortBy"
+                           value="price" v-model="sortBy">
+                    Price
+                </label>
+
+                <label>
+                    <input type="radio" name="sortBy"
+                           value="spaces" v-model="sortBy">
+                    Availability
+                </label>
+
+            </div>
+
+            <div class="sort-options">
+
+                <strong>Sort order:</strong>
+
+                <label>
+                    <input type="radio" name="sortOrder"
+                           value="asc" v-model="sortOrder">
+                    Ascending
+                </label>
+
+                <label>
+                    <input type="radio" name="sortOrder"
+                           value="desc" v-model="sortOrder">
+                    Descending
+                </label>
+
+            </div>
+
+        </div>
+
+        <div class="lesson-header">
+
+            <h2>
+                {{ showCart ? "Shopping Cart" : "Available Lessons" }}
+            </h2>
+
+            <button class="cart-count"
+                    @click="showCart = !showCart"
+                    :disabled="cart.length === 0 && !showCart">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                {{ showCart ? "Back to Lessons" : "Cart (" + cart.length + ")" }}
+
+            </button>
+
+        </div>
+
+        <!-- Number of matching lessons -->
+        <p v-if="!showCart && lessonsReady &&
+                 !isSearching && !isFilteringTeacher &&
+                 !searchError &&
+                 (searchQuery || selectedTeacher)">
+
+            {{ sortedLessons.length }} matching lesson(s)
+
+        </p>
+
+        <!-- No matching lessons -->
+        <p v-if="!showCart && lessonsReady &&
+                 !isSearching && !isFilteringTeacher &&
+                 !searchError &&
+                 !(selectedTeacher && teacherError) &&
+                 sortedLessons.length === 0">
+
+            No matching lessons found.
+
+        </p>
+
+        <!-- Available lessons -->
+        <div class="lesson-container"
+             v-if="!showCart && !isSearching &&
+                   !isFilteringTeacher && !searchError &&
+                   !(selectedTeacher && teacherError)">
 
             <div class="lesson-card"
                  v-for="lesson in sortedLessons"
@@ -112,108 +222,138 @@
                     {{ lesson.location }}
                 </p>
 
+                <!-- Display teacher name -->
+                <p style="color: #2563eb;"
+                   v-if="teachersReady">
+
+                    <i class="fa-solid fa-chalkboard-user"></i>
+
+                    Teacher: {{ getTeacherName(lesson.id) }}
+
+                </p>
+
                 <p class="price">
                     £{{ lesson.price.toFixed(2) }}
                 </p>
-<p class="spaces"
-   :class="{ 'sold-out': lesson.spaces === 0 }">
 
-    {{ lesson.spaces }} spaces available
+                <p class="spaces"
+                   :class="{ 'sold-out': lesson.spaces === 0 }">
 
-</p>
-                
+                    {{ lesson.spaces }} spaces available
+
+                </p>
 
                 <button
-                 v-on:click="addToCart(lesson)"
-                 v-bind:disabled="lesson.spaces === 0">
+                    @click="addToCart(lesson)"
+                    :disabled="lesson.spaces === 0 ||
+                               isCheckingOut ||
+                               checkoutNeedsReview ||
+                               !lessonsReady">
+
                     Add to Cart
+
                 </button>
 
             </div>
 
         </div>
 
-    <div class="shopping-cart" v-if="showCart">
+        <!-- Shopping cart -->
+        <div class="shopping-cart" v-if="showCart">
 
-    <h2>Your Shopping Cart</h2>
+            <h2>Your Shopping Cart</h2>
 
-    <div v-for="(lessonId, index) in cart"
-         :key="index"
-         class="cart-item">
+            <div v-for="(lessonId, index) in cart"
+                 :key="index"
+                 class="cart-item">
 
-        <h3>
-            {{ lessons.find(l => l.id === lessonId).subject }}
-        </h3>
+                <h3>
+                    {{ lessons.find(l => l.id === lessonId).subject }}
+                </h3>
 
-        <p>
-            Location:
-            {{ lessons.find(l => l.id === lessonId).location }}
-        </p>
+                <p>
+                    Location:
+                    {{ lessons.find(l => l.id === lessonId).location }}
+                </p>
 
-        <p>
-            Price: £{{ lessons.find(l => l.id === lessonId).price.toFixed(2) }}
-        </p>
+                <p v-if="teachersReady">
+                    Teacher: {{ getTeacherName(lessonId) }}
+                </p>
 
-        <button @click="removeFromCart(index)">
-            Remove from Cart
-        </button>
+                <p>
+                    Price: £{{ lessons.find(l => l.id === lessonId).price.toFixed(2) }}
+                </p>
 
-    </div>
+                <button
+                    @click="removeFromCart(index)"
+                    :disabled="isCheckingOut || checkoutNeedsReview">
 
-    <p v-if="cart.length === 0">
-        Your shopping cart is empty.
-    </p>
+                    Remove from Cart
 
-    <h3>
-        Total: £{{ cartTotal.toFixed(2) }}
-    </h3>
-   <div class="checkout-section" v-if="cart.length > 0">
+                </button>
 
-    <h2>Checkout</h2>
+            </div>
 
-    <form @submit.prevent="checkout">
+            <p v-if="cart.length === 0">
+                Your shopping cart is empty.
+            </p>
 
-        <label for="customerName">Full Name</label>
+            <h3>
+                Total: £{{ cartTotal.toFixed(2) }}
+            </h3>
 
-        <input
-            id="customerName"
-            type="text"
-            v-model="customerName"
-            placeholder="e.g. Alex Smith">
+            <!-- Checkout section -->
+            <div class="checkout-section" v-if="cart.length > 0">
 
-        <p class="error-message"
-           v-if="customerName.length > 0 && !validName">
-            Please enter a valid name using letters only,
-            with spaces between names allowed.
-        </p>
+                <h2>Checkout</h2>
 
-        <label for="customerPhone">Phone Number</label>
+                <form @submit.prevent="checkout">
 
-        <input
-            id="customerPhone"
-            type="tel"
-            v-model="customerPhone"
-            placeholder="e.g. 07700900123">
+                    <label for="customerName">Full Name</label>
 
-        <p class="error-message"
-           v-if="customerPhone.length > 0 && !validPhone">
-            Phone number must contain numbers only.
-        </p>
+                    <input
+                        id="customerName"
+                        type="text"
+                        v-model="customerName"
+                        placeholder="e.g. Alex Smith">
 
-        <button
-            type="submit"
-            v-bind:disabled="!canCheckout">
+                    <p class="error-message"
+                       v-if="customerName.length > 0 && !validName">
 
-            Checkout
+                        Please enter a valid name using letters only,
+                        with spaces between names allowed.
 
-        </button>
+                    </p>
 
-    </form>
+                    <label for="customerPhone">Phone Number</label>
 
-</div>
-        
-     
-    </div>
+                    <input
+                        id="customerPhone"
+                        type="tel"
+                        v-model="customerPhone"
+                        placeholder="e.g. 07700900123">
+
+                    <p class="error-message"
+                       v-if="customerPhone.length > 0 && !validPhone">
+
+                        Phone number must contain exactly 11 digits.
+
+                    </p>
+
+                    <button
+                        type="submit"
+                        :disabled="!canCheckout">
+
+                        {{ isCheckingOut ? "Processing..." : "Checkout" }}
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
     </div>
 
     <script src="app.js"></script>
