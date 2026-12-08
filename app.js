@@ -1,4 +1,4 @@
-    const API_URL = "https://study-me-backend.onrender.com";
+const API_URL = "https://m01010883-study-me-backend.onrender.com";
 
 const app = Vue.createApp({
     data() {
